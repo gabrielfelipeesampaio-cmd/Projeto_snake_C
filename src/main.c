@@ -1,10 +1,10 @@
 #include <stdio.h>
 #include "game.h"
 #include "terminal.h"
+#include "snake.h"
 
 int main(){
-    int posX = LARGURA /2;
-    int posY = ALTURA /2;
+    struct COBRA cobra_ofc;
     int velX = 1;
     int velY = 0;
     int vai_rodar = 1;
@@ -14,6 +14,10 @@ int main(){
     terminal_esperar_tecla();
     terminal_limpar();
 
+    cobra_iniciar(&cobra_ofc, LARGURA / 2, ALTURA / 2);
+    inserir_fim(&cobra_ofc, LARGURA / 2 - 1, ALTURA / 2);
+    inserir_fim(&cobra_ofc, LARGURA / 2 - 2 , ALTURA / 2);
+    inserir_fim(&cobra_ofc, LARGURA / 2 - 3, ALTURA / 2);
 
     while(vai_rodar){
         char tecla = terminal_tecla();
@@ -34,13 +38,16 @@ int main(){
             vai_rodar = 0;
         }
 
-        posX = posX + velX;
-        posY = posY + velY;
+        movimento(&cobra_ofc, velX, velY);
 
-        if(posX <= 0 || posX >= LARGURA -1 || posY <= 0 || posY >= ALTURA - 1) { vai_rodar = 0;}
+        struct NO_corpo *head = cabeca(&cobra_ofc);
+
+        if(head->X <= 0 || head->Y >= LARGURA - 1 || head->Y <= 0 || head->Y >= ALTURA - 1){
+            vai_rodar = 0;
+        }
 
         else {
-            print_matrix(posX, posY);
+            print_matrix(&cobra_ofc);
             terminal_esperar(250);
         }
     }

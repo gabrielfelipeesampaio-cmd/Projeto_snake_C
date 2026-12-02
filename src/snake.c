@@ -90,3 +90,25 @@ void mata_cobra(struct COBRA *c){
     c->ini = c->fim = NULL;
     c->tamanho = 0;
 }
+
+struct NO_corpo *cabeca(struct COBRA *c){
+    if(c->flag_head == ponta_ini) return c->ini;
+    else{
+        return c->fim;
+    }
+}
+
+void movimento(struct COBRA *c, int velx, int vely){
+    struct NO_corpo *head = cabeca(c);
+    int nova_x = head->X + velx;
+    int nova_y = head->Y + vely;
+
+    if(c->flag_head == ponta_ini){
+        inserir_ini(c, nova_x, nova_y);
+        remover_fim(c);
+    } else{
+        inserir_fim(c, nova_x, nova_y);
+        remover_ini(c);
+    }
+
+}

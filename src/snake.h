@@ -30,4 +30,8 @@ void remover_fim(struct COBRA *c);
 
 void mata_cobra(struct COBRA *c);
 
+struct NO_corpo *cabeca(struct COBRA *c);
+void movimento(struct COBRA *c, int velx, int vely);
+
+
 #endif

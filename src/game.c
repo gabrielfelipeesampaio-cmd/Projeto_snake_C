@@ -49,7 +49,7 @@ fputs("\n", stdout);
 fputs("                              Pressione qualquer tecla para comecar...\n", stdout);
 }
 
-void print_matrix(int px, int py){
+void print_matrix(struct COBRA *c){
     char tela[ALTURA][LARGURA + 1];
 
     for(int y = 0; y < ALTURA; y++){
@@ -65,7 +65,12 @@ void print_matrix(int px, int py){
     
     }
     //hora da cabeça
-    tela[py][px] = 'O';
+    for (struct NO_corpo *p = c->ini; p != NULL; p = p->prox){
+        tela[p->Y][p->X] = 'o';
+    }
+    struct NO_corpo *head = cabeca(c);
+
+    tela[head->Y][head->X] = 'O';
 
     // parte do terminal (vista do jogador) 70% modularizada
     terminal_cursor_inicio(); 
