@@ -98,17 +98,29 @@ struct NO_corpo *cabeca(struct COBRA *c){
     }
 }
 
-void movimento(struct COBRA *c, int velx, int vely){
+void movimento(struct COBRA *c, int velx, int vely, int crescer){
     struct NO_corpo *head = cabeca(c);
     int nova_x = head->X + velx;
     int nova_y = head->Y + vely;
 
     if(c->flag_head == ponta_ini){
         inserir_ini(c, nova_x, nova_y);
-        remover_fim(c);
+        if(!crescer) remover_fim(c);
     } else{
         inserir_fim(c, nova_x, nova_y);
-        remover_ini(c);
+        if(!crescer) remover_ini(c);
     }
 
+}
+
+int testa_pos(struct COBRA *c, int X1, int Y1){
+    
+    for(struct NO_corpo *P = c->ini; P != NULL; P = P->prox){
+        if(P->X == X1 && P->Y == Y1){
+            return 0;
+        }
+    }
+
+    return 1;
+    
 }

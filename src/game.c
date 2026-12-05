@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "game.h"
 #include "terminal.h"
 
@@ -49,7 +50,7 @@ fputs("\n", stdout);
 fputs("                              Pressione qualquer tecla para comecar...\n", stdout);
 }
 
-void print_matrix(struct COBRA *c){
+void print_matrix(struct COBRA *c, int maca_linha, int maca_coluna, int pontos){
     char tela[ALTURA][LARGURA + 1];
 
     for(int y = 0; y < ALTURA; y++){
@@ -70,7 +71,10 @@ void print_matrix(struct COBRA *c){
     }
     struct NO_corpo *head = cabeca(c);
 
+    tela[maca_coluna][maca_linha] = '@';
+
     tela[head->Y][head->X] = 'O';
+    printf("Pontos: %d\033[k\n", pontos);
 
     // parte do terminal (vista do jogador) 70% modularizada
     terminal_cursor_inicio(); 
@@ -82,4 +86,16 @@ void print_matrix(struct COBRA *c){
 
     printf("W A S D = Movimentar | Q = Sair\n");
     fflush(stdout); //nativo stdio
+}
+
+void sortear_maca(struct COBRA * c, int *plinha, int *pcoluna){
+    int x_pos, y_pos;
+    do{
+        x_pos = 1 + rand() % LARGURA;
+        y_pos = 1 + rand() % ALTURA;
+
+    }while(!testa_pos(c, x_pos, y_pos));
+
+    *plinha = x_pos;
+    *pcoluna = y_pos;
 }
