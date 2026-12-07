@@ -49,13 +49,13 @@ int main(){
         
 
         struct NO_corpo *head = cabeca(&cobra_ofc);
-        int proxX = head->X + velX;         
-        int proxY = head->Y + velY;
+        int proximo_x = head->X + velX;         
+        int proximo_y = head->Y + velY;
 
-        if(proxX <= 0 || proxX >= LARGURA - 1 || proxY <= 0 || proxY >= ALTURA - 1){
+        if(proximo_x <= 0 || proximo_y >= LARGURA - 1 || proximo_y <= 0 || proximo_y <= 0 || proximo_y >= ALTURA - 1 || !(testa_pos(&cobra_ofc, proximo_x, proximo_y))){
             vai_rodar = 0;                  
         } else {
-            int cresceu = (proxX == maca_x && proxY == maca_y);
+            int cresceu = (proximo_x == maca_x && proximo_y == maca_y);
 
             movimento(&cobra_ofc, velX, velY, cresceu);
 
@@ -67,6 +67,7 @@ int main(){
             print_matrix(&cobra_ofc, maca_x, maca_y, pontos);
             terminal_esperar(250);
         }
+
     }
     terminal_finalizar();
     printf("\nFim de jogo.\n");

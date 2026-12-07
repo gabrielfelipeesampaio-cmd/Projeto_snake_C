@@ -91,8 +91,8 @@ void print_matrix(struct COBRA *c, int maca_linha, int maca_coluna, int pontos){
 void sortear_maca(struct COBRA * c, int *plinha, int *pcoluna){
     int x_pos, y_pos;
     do{
-        x_pos = 1 + rand() % LARGURA;
-        y_pos = 1 + rand() % ALTURA;
+        x_pos = 1 + rand() % (LARGURA - 2);
+        y_pos = 1 + rand() % (ALTURA - 2);
 
     }while(!testa_pos(c, x_pos, y_pos));
 
