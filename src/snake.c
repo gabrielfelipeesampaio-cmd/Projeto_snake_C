@@ -124,3 +124,27 @@ int testa_pos(struct COBRA *c, int X1, int Y1){
     return 1;
     
 }
+
+void inverter_cobra(struct COBRA *c, int *velx, int* vely){
+    if(c->tamanho < 2) return ;
+
+    if(c->flag_head == ponta_ini){
+        c->flag_head = ponta_fim;
+    } else {
+        c->flag_head = ponta_ini;
+    }
+
+    struct NO_corpo *head = cabeca(c);
+    struct NO_corpo *vizinho;
+
+    if(c->flag_head == ponta_ini){
+        vizinho = head->prox;
+    }
+    else{
+        vizinho = head->ant;
+    }
+
+    *velx = head->X - vizinho->X;
+    *vely = head->Y - vizinho->Y;
+}
+

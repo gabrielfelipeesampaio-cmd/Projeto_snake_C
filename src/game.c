@@ -50,7 +50,7 @@ fputs("\n", stdout);
 fputs("                              Pressione qualquer tecla para comecar...\n", stdout);
 }
 
-void print_matrix(struct COBRA *c, int maca_linha, int maca_coluna, int pontos){
+void print_matrix(struct COBRA *c, int maca_linha, int maca_coluna, int pontos, int especial, int xesp, int yesp){
     char tela[ALTURA][LARGURA + 1];
 
     for(int y = 0; y < ALTURA; y++){
@@ -72,6 +72,9 @@ void print_matrix(struct COBRA *c, int maca_linha, int maca_coluna, int pontos){
     struct NO_corpo *head = cabeca(c);
 
     tela[maca_coluna][maca_linha] = '@';
+    if(especial){
+        tela[yesp][xesp] = '$';
+    }
 
     tela[head->Y][head->X] = 'O';
     printf("Pontos: %d\033[k\n", pontos);
@@ -98,4 +101,15 @@ void sortear_maca(struct COBRA * c, int *plinha, int *pcoluna){
 
     *plinha = x_pos;
     *pcoluna = y_pos;
+}
+
+void sortear_especial(struct COBRA *c, int maca_x, int maca_y, int *eixo_x, int *eixo_y){
+    int x, y;
+
+    do {
+        x = 1 + rand() % (LARGURA - 2);
+        y = 1 + rand() % (LARGURA - 2);
+    } while(!(testa_pos(c, x, y)) || (x == maca_x && y == maca_y));
+    *eixo_x = x;
+    *eixo_y  = y;
 }

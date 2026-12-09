@@ -33,6 +33,7 @@ void mata_cobra(struct COBRA *c);
 struct NO_corpo *cabeca(struct COBRA *c);
 void movimento(struct COBRA *c, int velx, int vely, int crescer);
 int testa_pos(struct COBRA *c, int X1, int Y1);
+void inverter_cobra(struct COBRA *c, int *velx, int* vely);
 
 
 #endif
