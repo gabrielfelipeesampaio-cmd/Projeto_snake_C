@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "game.h"
 #include "terminal.h"
 #include "snake.h"
@@ -29,6 +30,7 @@ int main(){
     inserir_fim(&cobra_ofc, LARGURA / 2 - 2 , ALTURA / 2);
     inserir_fim(&cobra_ofc, LARGURA / 2 - 3, ALTURA / 2);
 
+    srand((unsigned) time(NULL));
     sortear_maca(&cobra_ofc, &maca_x, &maca_y);
 
     
@@ -61,16 +63,10 @@ int main(){
         int proximo_y = head->Y + velY;
 
         if(proximo_x <= 0 || proximo_x >= LARGURA - 1 || proximo_y <= 0 || proximo_y >= ALTURA - 1|| !testa_pos(&cobra_ofc, proximo_x, proximo_y)){
-            printf("A cobra morreu, melhore :(\n");
-            printf("\n[1] para jogar novamente [0] Para se despedir");
-            int nova_chance;
-            scanf("%d", &nova_chance);
-            if(nova_chance){
-                continue;
-            } else{
-                vai_rodar = 0;
-            }
-    }
+            
+            vai_rodar = 0;
+            
+        }
         
         else {
             int cresceu = (proximo_x == maca_x && proximo_y == maca_y);
@@ -91,7 +87,7 @@ int main(){
                 if(esp_tempo <= 0){
                     esp_ativa = 0;
                 }
-            }else if(rand() % 30 == 0){
+            }else if(rand() % 3 == 0){
                 sortear_especial(&cobra_ofc, maca_x, maca_y, &esp_x, &esp_y);
                 esp_ativa = 1;
                 esp_tempo = 40;

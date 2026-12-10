@@ -77,7 +77,7 @@ void print_matrix(struct COBRA *c, int maca_linha, int maca_coluna, int pontos, 
     }
 
     tela[head->Y][head->X] = 'O';
-    printf("Pontos: %d\033[k\n", pontos);
+    //printf("Pontos: %d\033[k\n", pontos);
 
     // parte do terminal (vista do jogador) 70% modularizada
     terminal_cursor_inicio(); 
@@ -88,6 +88,7 @@ void print_matrix(struct COBRA *c, int maca_linha, int maca_coluna, int pontos, 
     }
 
     printf("W A S D = Movimentar | Q = Sair\n");
+    printf("Pontos: %d\033[k\n", pontos);
     fflush(stdout); //nativo stdio
 }
 
@@ -108,7 +109,7 @@ void sortear_especial(struct COBRA *c, int maca_x, int maca_y, int *eixo_x, int 
 
     do {
         x = 1 + rand() % (LARGURA - 2);
-        y = 1 + rand() % (LARGURA - 2);
+        y = 1 + rand() % (ALTURA - 2);
     } while(!(testa_pos(c, x, y)) || (x == maca_x && y == maca_y));
     *eixo_x = x;
     *eixo_y  = y;

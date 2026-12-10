@@ -56,10 +56,11 @@ void remover_fim(struct COBRA *c){
     else{
         c->fim = aux->ant;
         c->fim->prox = NULL;
+    }
 
     free(aux);
     c->tamanho--;
-    }
+    
 
 }
 
